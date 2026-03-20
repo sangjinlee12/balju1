@@ -1,0 +1,39 @@
+services:
+  # 웹 서비스 정의
+  - type: web
+    name: electric-materials-order
+    env: node
+    plan: free # free 또는 프로덕션 환경에 맞는 플랜 선택
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    healthCheckPath: /api/companies # 헬스 체크를 위한 API 경로
+    runtime: node
+    region: singapore # 또는 가까운 다른 리전 선택 (oregon, frankfurt, ohio 등)
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: electric-materials-db
+          property: connectionString
+      - key: PORT
+        value: 8080 # Render의 default 포트
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: PDF_DIR
+        value: pdf
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1 # 무료 플랜에서 제공하는 1GB 디스크
+    domains:
+      - electric-materials-order.onrender.com
+
+  # 데이터베이스 정의
+databases:
+  - name: electric-materials-db
+    databaseName: electric_materials
+    plan: free  # 프로덕션 환경에서는 유료 플랜 사용을 권장합니다
+    region: singapore # 또는 가까운 다른 리전 선택
+    ipAllowList: [] # 모든 소스에서 접근 허용

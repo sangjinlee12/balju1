@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기자재 발주관리 시스템 - 사용자 매뉴얼</title>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #1e40af;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #1e40af;
+            font-size: 1.8em;
+            margin-top: 40px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2563eb;
+            font-size: 1.4em;
+            margin-top: 25px;
+        }
+        p {
+            margin: 15px 0;
+        }
+        .step {
+            display: flex;
+            margin: 20px 0;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .step-number {
+            background-color: #3b82f6;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 60px;
+        }
+        .step-content {
+            padding: 20px;
+            flex: 1;
+        }
+        .step-content h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+        .tip {
+            background-color: #e0f2fe;
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .warning {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        code {
+            background-color: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .screenshot {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .screenshot img {
+            max-width: 90%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .screenshot .caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #6b7280;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .nav-list {
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .nav-list ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .nav-list li {
+            margin-bottom: 10px;
+        }
+        .nav-list a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .nav-list a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 0.9em;
+            color: #6b7280;
+        }
+        .button {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .button.secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .button-row {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>전기자재 발주관리 시스템</h1>
+        <p>사용자 매뉴얼</p>
+    </header>
+
+    <section>
+        <h2>목차</h2>
+        <div class="nav-list">
+            <ul>
+                <li><a href="#introduction">1. 소개</a></li>
+                <li><a href="#getting-started">2. 시작하기</a></li>
+                <li><a href="#dashboard">3. 대시보드</a></li>
+                <li><a href="#order-creation">4. 발주서 작성</a></li>
+                <li><a href="#material-category">5. 자재 카테고리 관리</a></li>
+                <li><a href="#order-history">6. 발주 내역 관리</a></li>
+                <li><a href="#settings">7. 설정</a></li>
+                <li><a href="#pdf-email">8. PDF 생성 및 이메일 발송</a></li>
+                <li><a href="#excel">9. 엑셀 파일 활용</a></li>
+                <li><a href="#troubleshooting">10. 문제 해결</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="introduction">
+        <h2>1. 소개</h2>
+        <p>
+            전기자재 발주관리 시스템은 전기공사업체의 자재 발주 프로세스를 간소화하고 효율화하기 위해 개발된 웹 기반 애플리케이션입니다.
+            이 시스템을 통해 사용자는 발주서를 생성하고, 관리하며, PDF로 출력하고, 이메일로 발송할 수 있습니다.
+        </p>
+        
+        <p>주요 기능:</p>
+        <ul>
+            <li>발주서 작성 및 관리</li>
+            <li>자재 카테고리 관리</li>
+            <li>PDF 발주서 생성 및 다운로드</li>
+            <li>이메일을 통한 발주서 발송</li>
+            <li>회사 정보 및 도장 이미지 관리</li>
+            <li>PDF에서 자재 정보 자동 추출</li>
+            <li>엑셀 파일을 통한 자재 카테고리 대량 등록</li>
+            <li>발주 내역 조회 및 관리</li>
+        </ul>
+    </section>
+
+    <section id="getting-started">
+        <h2>2. 시작하기</h2>
+        <p>
+            전기자재 발주관리 시스템은 웹 브라우저를 통해 접근할 수 있습니다. 처음 사용하기 전에 기본적인 설정을 완료해야 합니다.
+        </p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>로그인</h3>
+                <p>시스템에 로그인합니다. 계정이 없다면 관리자에게 문의하세요.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>회사 정보 설정</h3>
+                <p>'설정' 메뉴에서 회사 정보를 설정합니다. 회사명, 주소 등의 정보를 입력하고, 회사 도장 이미지를 업로드합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>이메일 설정 (선택사항)</h3>
+                <p>이메일로 발주서를 발송하려면 이메일 설정을 구성합니다. SMTP 서버 정보와 인증 정보를 입력합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>공급업체 등록</h3>
+                <p>자주 거래하는 공급업체 정보를 등록합니다. 업체명, 주소, 연락처, 이메일 등의 정보를 입력합니다.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>팁:</strong> 처음 사용 시 기본 설정을 완료하면 이후 발주서 작성이 더욱 편리해집니다.
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <h2>3. 대시보드</h2>
+        <p>
+            대시보드는 시스템의 메인 화면으로, 주요 정보와 빠른 액션 버튼을 제공합니다.
+        </p>
+
+        <h3>대시보드 구성</h3>
+        <ul>
+            <li><strong>빠른 작업 섹션</strong>: 주요 기능에 빠르게 접근할 수 있는 버튼이 표시됩니다. 새 발주서 작성, 자재 카테고리, 발주 내역, 설정 메뉴로 바로 이동할 수 있습니다.</li>
+            <li><strong>통계 카드 섹션</strong>: 발주서, 자재 카테고리, 거래처 등의 요약 정보가 표시됩니다.</li>
+            <li><strong>최근 발주서 섹션</strong>: 최근에 작성된 발주서 목록이 표시됩니다. 각 발주서의 상세 정보를 확인하고 PDF를 볼 수 있습니다.</li>
+        </ul>
+
+        <div class="tip">
+            <strong>팁:</strong> 대시보드를 통해 시스템의 모든 주요 기능에 접근할 수 있습니다. 빠른 작업 버튼을 활용하면 원하는 기능을 쉽게 사용할 수 있습니다.
+        </div>
+    </section>
+
+    <section id="order-creation">
+        <h2>4. 발주서 작성</h2>
+        <p>
+            새로운 발주서를 작성하는 방법을 안내합니다.
+        </p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>발주서 양식 접근</h3>
+                <p>대시보드의 '새 발주서 작성' 버튼을 클릭하거나, 메뉴에서 발주서 작성 페이지로 이동합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>기본 정보 입력</h3>
+                <p>발주일, 현장명, 담당자, 연락처 등의 기본 정보를 입력합니다. 발주자 담당자 정보도 입력할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>공급업체 선택</h3>
+                <p>드롭다운 메뉴에서 공급업체를 선택합니다. 이메일과 연락처 정보는 선택한 공급업체 정보로 자동 채워집니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>자재 정보 입력</h3>
+                <p>자재 목록에 품명, 규격, 수량, 단가 등을 입력합니다. '자재 추가' 버튼을 클릭하여 새 자재를 목록에 추가할 수 있습니다.</p>
+                <div class="button-row">
+                    <span class="button">자재 추가</span>
+                    <span class="button secondary">자재 검색</span>
+                    <span class="button secondary">PDF에서 추출</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>자재 검색 활용</h3>
+                <p>'자재 검색' 버튼을 클릭하여 자재 카테고리에서 자재를 검색하고 선택할 수 있습니다. 검색 다이얼로그에서 자재를 검색하거나 직접 입력할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h3>PDF에서 자재 정보 추출</h3>
+                <p>'PDF에서 추출' 버튼을 클릭하여 기존 PDF 파일에서 자재 정보를 추출할 수 있습니다. 추출된 자재는 자동으로 목록에 추가됩니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">7</div>
+            <div class="step-content">
+                <h3>비고 사항 입력</h3>
+                <p>필요한 경우 비고 사항을 입력합니다. 특별한 요청사항이나 주의사항을 기재할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">8</div>
+            <div class="step-content">
+                <h3>발주서 저장</h3>
+                <p>'발주서 저장' 버튼을 클릭하여 발주서를 데이터베이스에 저장합니다. 저장된 발주서는 고유한 발주번호가 자동으로 생성됩니다.</p>
+                <div class="button-row">
+                    <span class="button">발주서 저장</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>팁:</strong> 자재 목록을 입력할 때 자재 카테고리에서 검색하여 추가하면 품명과 규격을 쉽게 입력할 수 있습니다.
+        </div>
+        
+        <div class="warning">
+            <strong>주의:</strong> 입력한 정보는 '발주서 저장' 버튼을 클릭해야 저장됩니다. 저장하지 않고 페이지를 이탈하면 입력 내용이 사라집니다.
+        </div>
+    </section>
+
+    <section id="material-category">
+        <h2>5. 자재 카테고리 관리</h2>
+        <p>
+            자재 카테고리를 관리하는 방법을 안내합니다. 자재 카테고리는 발주서 작성 시 자재 정보를 쉽게 입력할 수 있도록 도와줍니다.
+        </p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>자재 카테고리 페이지 접근</h3>
+                <p>대시보드의 '자재 카테고리' 버튼을 클릭하거나, 메뉴에서 자재 카테고리 페이지로 이동합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>개별 자재 카테고리 추가</h3>
+                <p>'자재 추가' 버튼을 클릭하여 새 자재 카테고리를 추가합니다. 자재명, 규격, 단가 등의 정보를 입력합니다.</p>
+                <div class="button-row">
+                    <span class="button">자재 추가</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>엑셀 파일로 대량 등록</h3>
+                <p>'엑셀 업로드' 버튼을 클릭하여 엑셀 파일을 통해 여러 자재 카테고리를 한 번에 등록할 수 있습니다.</p>
+                <div class="button-row">
+                    <span class="button">엑셀 업로드</span>
+                    <span class="button secondary">샘플 다운로드</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>샘플 엑셀 파일 활용</h3>
+                <p>'샘플 다운로드' 버튼을 클릭하여 엑셀 파일 형식을 확인하고, 이 형식에 맞게 자재 정보를 작성합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>자재 카테고리 수정/삭제</h3>
+                <p>각 자재 카테고리 항목의 수정/삭제 버튼을 통해 정보를 관리할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>팁:</strong> 자주 사용하는 자재를 카테고리로 등록해 두면 발주서 작성 시 시간을 절약할 수 있습니다.
+        </div>
+    </section>
+
+    <section id="order-history">
+        <h2>6. 발주 내역 관리</h2>
+        <p>
+            발주 내역을 조회하고 관리하는 방법을 안내합니다.
+        </p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>발주 내역 페이지 접근</h3>
+                <p>대시보드의 '발주 내역' 버튼을 클릭하거나, 메뉴에서 발주 내역 페이지로 이동합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>발주서 검색</h3>
+                <p>검색창을 통해 현장명, 담당자, 공급업체 등으로 발주서를 검색할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>발주서 상세 정보 확인</h3>
+                <p>발주서 목록에서 특정 발주서를 클릭하여 상세 정보를 확인할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>PDF 미리보기 및 다운로드</h3>
+                <p>발주서 목록이나 상세 페이지에서 PDF 버튼을 클릭하여 발주서 PDF를 미리보거나 다운로드할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>이메일 발송</h3>
+                <p>이메일 버튼을 클릭하여 발주서를 이메일로 발송할 수 있습니다. 수신자 이메일, 제목, 내용을 입력하여 발송합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h3>발주서 삭제</h3>
+                <p>필요 없는 발주서는 삭제 버튼을 클릭하여 삭제할 수 있습니다. 삭제 전 확인 대화상자가 표시됩니다.</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>주의:</strong> 발주서 삭제는 되돌릴 수 없습니다. 삭제 전에 신중하게 결정하세요.
+        </div>
+    </section>
+
+    <section id="settings">
+        <h2>7. 설정</h2>
+        <p>
+            시스템 설정을 관리하는 방법을 안내합니다.
+        </p>
+
+        <h3>회사 정보 설정</h3>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>회사 정보 추가</h3>
+                <p>'회사 추가' 버튼을 클릭하여 새 회사 정보를 등록합니다. 회사명, 주소 등의 정보를 입력합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>도장 이미지 업로드</h3>
+                <p>회사 정보 옆의 '도장 업로드' 버튼을 클릭하여 회사 도장 이미지를 등록합니다. 이 이미지는 PDF 발주서에 표시됩니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>기본 회사 설정</h3>
+                <p>여러 회사 정보 중 기본으로 사용할 회사를 설정할 수 있습니다. 기본 회사는 발주서 작성 시 자동으로 선택됩니다.</p>
+            </div>
+        </div>
+
+        <h3>이메일 설정</h3>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>이메일 설정 추가</h3>
+                <p>'이메일 설정 추가' 버튼을 클릭하여 새 이메일 설정을 등록합니다. SMTP 서버 정보와 인증 정보를 입력합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>이메일 설정 테스트</h3>
+                <p>'테스트 이메일 발송' 버튼을 클릭하여 이메일 설정이 올바르게 구성되었는지 확인할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>기본 이메일 설정</h3>
+                <p>여러 이메일 설정 중 기본으로 사용할 설정을 지정할 수 있습니다. 기본 설정은 이메일 발송 시 자동으로 선택됩니다.</p>
+            </div>
+        </div>
+
+        <h3>공급업체 관리</h3>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>공급업체 추가</h3>
+                <p>'공급업체 추가' 버튼을 클릭하여 새 공급업체 정보를 등록합니다. 업체명, 주소, 연락처, 이메일 등의 정보를 입력합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>공급업체 수정/삭제</h3>
+                <p>각 공급업체 항목의 수정/삭제 버튼을 통해 정보를 관리할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>팁:</strong> 이메일 설정 시 SMTP 서버가 앱 비밀번호를 요구하는 경우가 있습니다. 네이버, Gmail 등의 서비스는 계정 설정에서 앱 비밀번호를 생성해야 할 수 있습니다.
+        </div>
+    </section>
+
+    <section id="pdf-email">
+        <h2>8. PDF 생성 및 이메일 발송</h2>
+        <p>
+            발주서 PDF를 생성하고 이메일로 발송하는 방법을 안내합니다.
+        </p>
+
+        <h3>PDF 생성 및 다운로드</h3>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>발주서 저장</h3>
+                <p>먼저 발주서를 작성하고 저장해야 합니다. 저장된 발주서만 PDF로 생성할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>PDF 미리보기</h3>
+                <p>발주 내역이나 발주서 상세 페이지에서 'PDF 미리보기' 버튼을 클릭하여 생성된 PDF를 확인할 수 있습니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>PDF 다운로드</h3>
+                <p>'PDF 다운로드' 버튼을 클릭하여 발주서 PDF 파일을 로컬 기기에 저장할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <h3>이메일 발송</h3>
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>이메일 모달 열기</h3>
+                <p>발주 내역이나 발주서 상세 페이지에서 '이메일 발송' 버튼을 클릭하여 이메일 발송 모달을 엽니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>이메일 정보 입력</h3>
+                <p>수신자 이메일, 제목, 내용을 입력합니다. 공급업체 이메일이 자동으로 입력되며, 기본 이메일 템플릿이 제공됩니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>이메일 발송</h3>
+                <p>'발송하기' 버튼을 클릭하여 이메일을 발송합니다. 발주서 PDF가 자동으로 첨부됩니다.</p>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>팁:</strong> 이메일 발송 전에 이메일 설정이 올바르게 구성되어 있는지 확인하세요. 테스트 이메일을 발송하여 설정을 확인할 수 있습니다.
+        </div>
+    </section>
+
+    <section id="excel">
+        <h2>9. 엑셀 파일 활용</h2>
+        <p>
+            엑셀 파일을 활용하여 자재 카테고리를 대량으로 관리하는 방법을 안내합니다.
+        </p>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>샘플 엑셀 파일 다운로드</h3>
+                <p>자재 카테고리 페이지에서 '샘플 다운로드' 버튼을 클릭하여 엑셀 파일 템플릿을 다운로드합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>엑셀 파일 작성</h3>
+                <p>다운로드한 템플릿에 자재 정보를 입력합니다. 각 행에 하나의 자재 정보를 입력하고, 각 열에는 자재명, 규격, 단가 등의 정보를 입력합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>엑셀 파일 업로드</h3>
+                <p>자재 카테고리 페이지에서 '엑셀 업로드' 버튼을 클릭하여 작성한 엑셀 파일을 업로드합니다.</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>업로드 결과 확인</h3>
+                <p>업로드가 완료되면 추가된 자재 카테고리 수와 성공 여부가 표시됩니다. 자재 카테고리 목록에서 추가된 항목을 확인할 수 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>주의:</strong> 엑셀 파일 업로드 시 기존에 동일한
+            이름과 규격을 가진 자재 카테고리가 있다면 해당 정보가 업데이트됩니다. 필요한 경우 기존 데이터를 백업하세요.
+        </div>
+    </section>
+
+    <section id="troubleshooting">
+        <h2>10. 문제 해결</h2>
+        <p>
+            시스템 사용 중 발생할 수 있는 문제와 해결 방법을 안내합니다.
+        </p>
+
+        <h3>일반적인 문제</h3>
+        <table>
+            <tr>
+                <th>문제</th>
+                <th>가능한 원인</th>
+                <th>해결 방법</th>
+            </tr>
+            <tr>
+                <td>페이지가 로딩되지 않음</td>
+                <td>네트워크 연결 문제, 서버 오류</td>
+                <td>페이지 새로고침, 네트워크 연결 확인, 브라우저 캐시 삭제</td>
+            </tr>
+            <tr>
+                <td>발주서 저장 실패</td>
+                <td>필수 필드 입력 누락, 서버 오류</td>
+                <td>모든 필수 필드 입력 확인, 특히 자재 목록의 필수 정보(품명, 수량, 단가) 확인</td>
+            </tr>
+            <tr>
+                <td>PDF 생성 실패</td>
+                <td>서버 오류, 발주서 데이터 문제</td>
+                <td>발주서 정보 확인, 특수 문자 사용 제한, 페이지 새로고침 후 재시도</td>
+            </tr>
+            <tr>
+                <td>이메일 발송 실패</td>
+                <td>이메일 설정 오류, 네트워크 문제</td>
+                <td>이메일 설정 확인, SMTP 서버 정보 및 인증 정보 재확인, 테스트 이메일 발송으로 설정 확인</td>
+            </tr>
+            <tr>
+                <td>엑셀 파일 업로드 실패</td>
+                <td>파일 형식 오류, 데이터 형식 불일치</td>
+                <td>샘플 템플릿 다운로드하여 형식 확인, 엑셀 파일 데이터 형식 확인 (.xlsx 형식 사용)</td>
+            </tr>
+        </table>
+
+        <h3>이메일 설정 문제</h3>
+        <p>이메일 발송이 실패하는 경우 다음 사항을 확인하세요:</p>
+        <ul>
+            <li>SMTP 서버 주소와 포트가 올바른지 확인</li>
+            <li>사용자 이름과 비밀번호가 올바른지 확인</li>
+            <li>네이버, Gmail 등의 서비스 사용 시 앱 비밀번호 생성 필요 여부 확인</li>
+            <li>이메일 서비스 제공자의 보안 설정 확인 (예: 보안 수준이 낮은 앱 허용 설정)</li>
+        </ul>
+
+        <div class="tip">
+            <strong>도움이 필요하신가요?</strong> 문제 해결이 어려울 경우 시스템 관리자에게 문의하세요. 
+            오류 메시지와 문제 상황을 자세히 설명해주시면 더 빠른 해결이 가능합니다.
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>© 2025 전기자재 발주관리 시스템. 모든 권리 보유.</p>
+    </div>
+</body>
+</html>

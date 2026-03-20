@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "dkJi6YwKuYfYBGOHMz_l4"
+uri = "file://기능명세서_에스에스전력_발주관리시스템.md"
+type = "text"
+title = "에스에스전력 발주관리시스템 기능 명세서"
